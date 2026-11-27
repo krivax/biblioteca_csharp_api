@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <title>Sistema de Biblioteca em C# (MVC) — Guia de Apresentação (5 min)</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 10mm 12mm;
+    }
+
+    :root {
+      --papel: #faf8f4;
+      --tinta: #1e2420;
+      --suave: #56605a;
+      --borda: #d8d1c4;
+      --verde: #1b4d3e;
+      --verde-bg: #eaf3ef;
+      --azul: #1f4e79;
+      --azul-bg: #eaf1f8;
+      --terracota: #963829;
+      --terracota-bg: #fbedea;
+      --ambar: #875512;
+      --ambar-bg: #fdf4e4;
+      --cinza-bg: #f2efe9;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      color: var(--tinta);
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      font-size: 9pt;
+      line-height: 1.36;
+      background: #fff;
+    }
+
+    .page {
+      page-break-after: always;
+      height: 264mm;
+      display: flex;
+      flex-direction: column;
+      gap: 5.5pt;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1.5pt solid var(--verde);
+      padding-bottom: 3pt;
+    }
+
+    .page-header .kicker {
+      font-size: 7.3pt;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--verde);
+      font-weight: 700;
+    }
+
+    .page-header .pg-num {
+      font-size: 7.3pt;
+      color: var(--suave);
+      font-weight: 600;
+    }
+
+    .hero {
+      background: var(--papel);
+      border: 1pt solid var(--borda);
+      border-left: 4pt solid var(--verde);
+      border-radius: 5pt;
+      padding: 9pt 12pt;
+    }
+
+    .hero .badge {
+      display: inline-block;
+      background: var(--verde-bg);
+      color: var(--verde);
+      font-size: 7.2pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 1.5pt 5.5pt;
+      border-radius: 3pt;
+      margin-bottom: 4pt;
+    }
+
+    h1 {
+      margin: 0 0 4pt 0;
+      font-size: 15.5pt;
+      line-height: 1.16;
+      color: var(--tinta);
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 8.9pt;
+      color: var(--suave);
+    }
+
+    h2 {
+      margin: 2pt 0 2pt 0;
+      font-size: 10.4pt;
+      color: var(--verde);
+      border-bottom: 0.75pt solid var(--borda);
+      padding-bottom: 2pt;
+    }
+
+    h3 {
+      margin: 0 0 2.5pt 0;
+      font-size: 9.2pt;
+      color: var(--tinta);
+    }
+
+    p {
+      margin: 0 0 3.5pt 0;
+    }
+
+    code, pre {
+      font-family: "SF Mono", Menlo, Consolas, monospace;
+    }
+
+    code {
+      font-size: 7.9pt;
+      background: var(--cinza-bg);
+      padding: 0.8pt 3pt;
+      border-radius: 2.5pt;
+    }
+
+    pre {
+      margin: 0;
+      background: #1c221f;
+      color: #eef2ef;
+      padding: 4.5pt 7.5pt;
+      border-radius: 4pt;
+      font-size: 7pt;
+      line-height: 1.28;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7.5pt;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7pt;
+    }
+
+    .grid-rotas-doc {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 7.5pt;
+    }
+
+    .card {
+      background: #fff;
+      border: 1pt solid var(--borda);
+      border-radius: 5pt;
+      padding: 6.5pt 8.5pt;
+    }
+
+    .card-soft {
+      background: var(--papel);
+      border: 1pt solid var(--borda);
+      border-radius: 5pt;
+      padding: 6.5pt 8.5pt;
+    }
+
+    .callout {
+      border-radius: 5pt;
+      padding: 6.5pt 9pt;
+      border: 1pt solid var(--borda);
+    }
+
+    .callout-verde {
+      background: var(--verde-bg);
+      border-color: #b7d2c6;
+    }
+
+    .callout-terracota {
+      background: var(--terracota-bg);
+      border-color: #e4bbb3;
+    }
+
+    .callout-azul {
+      background: var(--azul-bg);
+      border-color: #b8cde2;
+    }
+
+    .callout-ambar {
+      background: var(--ambar-bg);
+      border-color: #e4cca2;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.1pt;
+    }
+
+    th, td {
+      border: 0.75pt solid var(--borda);
+      padding: 3.5pt 5pt;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--cinza-bg);
+      font-weight: 700;
+      font-size: 7.3pt;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--tinta);
+    }
+
+    .tree {
+      background: var(--papel);
+      border: 1pt solid var(--borda);
+      border-radius: 5pt;
+      padding: 6pt 8pt;
+      font-family: "SF Mono", Menlo, Consolas, monospace;
+      font-size: 7.2pt;
+      line-height: 1.3;
+      white-space: pre;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 1pt 4.5pt;
+      border-radius: 3pt;
+      font-size: 7.2pt;
+      font-weight: 700;
+    }
+
+    .tag-m { background: var(--ambar-bg); color: var(--ambar); }
+    .tag-v { background: var(--azul-bg); color: var(--azul); }
+    .tag-c { background: var(--verde-bg); color: var(--verde); }
+
+    .svg-box {
+      border: 1pt solid var(--borda);
+      border-radius: 5pt;
+      background: var(--papel);
+      padding: 5pt 6pt;
+      text-align: center;
+    }
+
+    .svg-box svg {
+      max-height: 60mm;
+      width: 100%;
+    }
+
+    .script-block {
+      border: 1pt solid var(--borda);
+      border-left: 3.5pt solid var(--verde);
+      border-radius: 4pt;
+      padding: 4.8pt 8pt;
+      background: #fff;
+    }
+
+    .script-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2pt;
+    }
+
+    .script-head strong {
+      font-size: 8.6pt;
+      color: var(--verde);
+    }
+
+    .script-head span {
+      font-size: 7.2pt;
+      background: var(--cinza-bg);
+      padding: 1pt 4.5pt;
+      border-radius: 3pt;
+      font-weight: 600;
+    }
+
+    .script-screen {
+      font-size: 7.7pt;
+      color: var(--suave);
+      margin-bottom: 2pt;
+    }
+
+    .script-say {
+      font-size: 8.15pt;
+      color: var(--tinta);
+      margin: 0;
+    }
+
+    ul.compact {
+      margin: 1.5pt 0 0 0;
+      padding-left: 13pt;
+    }
+
+    ul.compact li {
+      margin-bottom: 2pt;
+    }
+
+    .table-compact th,
+    .table-compact td {
+      padding: 2.6pt 4.5pt;
+      font-size: 7.6pt;
+    }
+
+    .page-footer {
+      margin-top: auto;
+      border-top: 0.75pt solid var(--borda);
+      padding-top: 3pt;
+      display: flex;
+      justify-content: space-between;
+      font-size: 7.2pt;
+      color: var(--suave);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PÁGINA 1 ==================== -->
+  <section class="page">
+    <div class="page-header">
+      <span class="kicker">Projeto Acadêmico · C# / ASP.NET Core MVC</span>
+      <span class="pg-num">Página 1 de 4</span>
+    </div>
+
+    <div class="hero">
+      <span class="badge">Apresentação de até 5 minutos</span>
+      <h1>API e Painel de Biblioteca em C# com Arquitetura MVC</h1>
+      <p>
+        Guia prático para explicar aos colegas como o projeto foi construído: separação entre
+        <strong>Model</strong>, <strong>View</strong> e <strong>Controller</strong>, banco fake em
+        <code>Data/banco_dados.json</code> e regras do diagrama UML aplicadas na prática.
+      </p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3><span class="tag tag-m">M</span> Model (Regras)</h3>
+        <p style="margin:0; font-size:8.1pt;">
+          Classes em <code>Models/</code> que guardam dados e executam regras do UML:
+          <code>Emprestar()</code>, <code>PossuiLocacoesAtrasadas()</code> e <code>CalcularMulta()</code>.
+        </p>
+      </div>
+      <div class="card">
+        <h3><span class="tag tag-v">V</span> View (Tela / JSON)</h3>
+        <p style="margin:0; font-size:8.1pt;">
+          Página Razor <code>Views/Painel/Index.cshtml</code> para uso no navegador e respostas JSON
+          retornadas ao Postman/Insomnia.
+        </p>
+      </div>
+      <div class="card">
+        <h3><span class="tag tag-c">C</span> Controller (Porteiro)</h3>
+        <p style="margin:0; font-size:8.1pt;">
+          Recebe cada requisição HTTP em <code>Controllers/</code>, chama o <code>BibliotecaRepository</code>
+          e os Models, e devolve View HTML ou status HTTP.
+        </p>
+      </div>
+    </div>
+
+    <h2>Cronograma da Explicação (5 minutos exatos)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:17%;">Bloco</th>
+          <th style="width:14%;">Tempo</th>
+          <th style="width:29%;">O que mostrar na tela</th>
+          <th style="width:40%;">Ideia central para passar à turma</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Problema e Stack</strong></td>
+          <td>0:00 – 0:40 (40s)</td>
+          <td>Pastas no VS Code e <code>Program.cs</code></td>
+          <td>4 entidades do UML (<code>Livro</code>, <code>Cliente</code>, <code>Funcionario</code>, <code>Locacao</code>) em ASP.NET Core MVC (.NET 10) sem banco externo.</td>
+        </tr>
+        <tr>
+          <td><strong>2. Fluxo MVC</strong></td>
+          <td>0:40 – 2:00 (1m20s)</td>
+          <td>Diagrama desta apostila + <code>PainelController.cs</code></td>
+          <td>Quem chama quem: a View envia ações para o Controller; o Controller consulta o Model e devolve um ViewModel pronto para a View exibir.</td>
+        </tr>
+        <tr>
+          <td><strong>3. Banco JSON Fake</strong></td>
+          <td>2:00 – 2:45 (45s)</td>
+          <td><code>Data/banco_dados.json</code> + <code>BibliotecaRepository.cs</code></td>
+          <td>Os dados ficam salvos em JSON no disco, com trava thread-safe, <code>[JsonIgnore]</code> contra ciclo e reset rápido pelo seed.</td>
+        </tr>
+        <tr>
+          <td><strong>4. Demo API + View</strong></td>
+          <td>2:45 – 4:35 (1m50s)</td>
+          <td>Postman/<code>.http</code> + Painel em <code>localhost:5216</code></td>
+          <td>Mostrar bloqueio de cliente atrasado (409), funcionário inativo (400), empréstimo válido (201) e devolução com multa calculada.</td>
+        </tr>
+        <tr>
+          <td><strong>5. Fechamento</strong></td>
+          <td>4:35 – 5:00 (25s)</td>
+          <td>Resumo dos status HTTP e <code>POST /api/resetar</code></td>
+          <td>Reforçar que a mesma regra no Model atende tanto o painel HTML quanto a API REST sem duplicar código.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Estrutura Real de Pastas do Projeto</h2>
+    <div class="tree">biblioteca/
+├── Biblioteca.Api.csproj            # Projeto ASP.NET Core Web MVC (.NET 10, zero pacotes externos)
+├── Program.cs                       # Configura AddControllersWithViews(), JSON em camelCase e rotas
+├── Data/
+│   ├── BibliotecaDatabase.cs        # Listas raiz: Livros, Clientes, Funcionarios, Locacoes
+│   ├── BibliotecaRepository.cs      # Lê/grava banco_dados.json com lock e hidrata Cliente.Locacoes
+│   ├── banco_dados.json             # Banco fake vivo (4 livros, 3 clientes, 2 funcionários, 2 locações)
+│   └── banco_dados.seed.json        # Cópia inicial usada por POST /api/resetar
+├── Models/
+│   ├── Livro.cs · Cliente.cs · Funcionario.cs · Locacao.cs
+│   └── ViewModels/ (ApiDtos.cs, PainelBibliotecaViewModel.cs)
+├── Controllers/
+│   ├── PainelController.cs          # Retorna Views HTML (GET /, POST /painel/locacoes, /painel/livros)
+│   ├── StatusController.cs          # GET /api e POST /api/resetar
+│   └── LivrosController.cs · ClientesController.cs · FuncionariosController.cs · LocacoesController.cs
+└── Views/
+    ├── _Layout.cshtml               # Estrutura HTML comum
+    └── Painel/Index.cshtml          # Tela Razor tipada com @model PainelBibliotecaViewModel</div>
+
+    <div class="page-footer">
+      <span>Projeto Biblioteca MVC · C# (.NET 10)</span>
+      <span>Visão Geral e Cronograma (5 min)</span>
+    </div>
+  </section>
+
+  <!-- ==================== PÁGINA 2 ==================== -->
+  <section class="page">
+    <div class="page-header">
+      <span class="kicker">Arquitetura MVC · Fluxo de Chamadas</span>
+      <span class="pg-num">Página 2 de 4</span>
+    </div>
+
+    <h2>Como as Camadas se Chamam no Sistema</h2>
+    <p>
+      No padrão MVC usado neste projeto, cada pasta cumpre um papel fixo. Veja o caminho completo desde o
+      clique do usuário (ou requisição no Postman) até o arquivo JSON e a resposta final:
+    </p>
+
+    <div class="svg-box">
+      <svg viewBox="0 0 740 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama de fluxo MVC">
+        <defs>
+          <marker id="arrowGreen" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 Z" fill="#1b4d3e" />
+          </marker>
+          <marker id="arrowBlue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 Z" fill="#1f4e79" />
+          </marker>
+          <marker id="arrowAmber" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 Z" fill="#875512" />
+          </marker>
+        </defs>
+
+        <!-- View / Cliente -->
+        <rect x="14" y="18" width="162" height="198" rx="8" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.6" />
+        <text x="95" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f4e79">VIEW / CLIENTE</text>
+        <text x="95" y="56" text-anchor="middle" font-size="9" fill="#1e2420">Views/Painel/Index.cshtml</text>
+        <text x="95" y="69" text-anchor="middle" font-size="9" fill="#56605a">ou Postman / Insomnia</text>
+        <rect x="28" y="88" width="134" height="44" rx="5" fill="#ffffff" stroke="#b8cde2" />
+        <text x="95" y="106" text-anchor="middle" font-size="8.5" font-weight="600" fill="#1e2420">Envia formulário ou JSON</text>
+        <text x="95" y="120" text-anchor="middle" font-size="8" fill="#56605a">POST /painel/locacoes</text>
+        <rect x="28" y="148" width="134" height="52" rx="5" fill="#ffffff" stroke="#b8cde2" />
+        <text x="95" y="166" text-anchor="middle" font-size="8.5" font-weight="600" fill="#1e2420">Exibe @model pronto</text>
+        <text x="95" y="180" text-anchor="middle" font-size="8" fill="#56605a">Lê propriedades (somente</text>
+        <text x="95" y="191" text-anchor="middle" font-size="8" fill="#56605a">leitura para renderizar)</text>
+
+        <!-- Controller -->
+        <rect x="275" y="18" width="185" height="198" rx="8" fill="#eaf3ef" stroke="#1b4d3e" stroke-width="1.6" />
+        <text x="367" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b4d3e">CONTROLLER</text>
+        <text x="367" y="56" text-anchor="middle" font-size="9" fill="#1e2420">PainelController.cs</text>
+        <text x="367" y="69" text-anchor="middle" font-size="9" fill="#56605a">e LocacoesController.cs</text>
+        <rect x="290" y="88" width="155" height="112" rx="5" fill="#ffffff" stroke="#b7d2c6" />
+        <text x="367" y="106" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1b4d3e">Orquestra tudo:</text>
+        <text x="367" y="123" text-anchor="middle" font-size="8" fill="#1e2420">1. Recebe HTTP POST / GET</text>
+        <text x="367" y="139" text-anchor="middle" font-size="8" fill="#1e2420">2. Pede dados ao Repositório</text>
+        <text x="367" y="155" text-anchor="middle" font-size="8" fill="#1e2420">3. Chama regras do Model</text>
+        <text x="367" y="171" text-anchor="middle" font-size="8" fill="#1e2420">4. Grava no JSON se válido</text>
+        <text x="367" y="187" text-anchor="middle" font-size="8" fill="#1e2420">5. Devolve View ou Status HTTP</text>
+
+        <!-- Model -->
+        <rect x="550" y="18" width="176" height="92" rx="8" fill="#fdf4e4" stroke="#875512" stroke-width="1.6" />
+        <text x="638" y="39" text-anchor="middle" font-size="11.5" font-weight="700" fill="#875512">MODEL (Domínio)</text>
+        <text x="638" y="55" text-anchor="middle" font-size="8.5" fill="#1e2420">Livro · Cliente · Funcionario</text>
+        <text x="638" y="69" text-anchor="middle" font-size="8.3" fill="#56605a">AutorizarLocacao()</text>
+        <text x="638" y="82" text-anchor="middle" font-size="8.3" fill="#56605a">Emprestar() · CalcularMulta()</text>
+        <text x="638" y="96" text-anchor="middle" font-size="8.3" fill="#56605a">PossuiLocacoesAtrasadas()</text>
+
+        <!-- Repository / JSON -->
+        <rect x="550" y="130" width="176" height="86" rx="8" fill="#f2efe9" stroke="#56605a" stroke-width="1.5" />
+        <text x="638" y="151" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1e2420">REPOSITÓRIO + JSON</text>
+        <text x="638" y="167" text-anchor="middle" font-size="8.5" fill="#1e2420">BibliotecaRepository.cs</text>
+        <text x="638" y="182" text-anchor="middle" font-size="8.5" fill="#56605a">Data/banco_dados.json</text>
+        <text x="638" y="197" text-anchor="middle" font-size="8" fill="#56605a">Lê, hidrata e grava no disco</text>
+
+        <!-- Setas -->
+        <line x1="178" y1="108" x2="270" y2="108" stroke="#1f4e79" stroke-width="1.8" marker-end="url(#arrowBlue)" />
+        <text x="224" y="100" text-anchor="middle" font-size="8" font-weight="700" fill="#1f4e79">1. Requisição</text>
+
+        <line x1="273" y1="175" x2="181" y2="175" stroke="#1b4d3e" stroke-width="1.8" marker-end="url(#arrowGreen)" />
+        <text x="227" y="190" text-anchor="middle" font-size="8" font-weight="700" fill="#1b4d3e">6. View(vm) / JSON</text>
+
+        <line x1="462" y1="168" x2="544" y2="168" stroke="#1b4d3e" stroke-width="1.8" marker-end="url(#arrowGreen)" />
+        <text x="504" y="160" text-anchor="middle" font-size="8" font-weight="700" fill="#1b4d3e">2. Lê / 5. Salva</text>
+
+        <line x1="462" y1="62" x2="544" y2="62" stroke="#875512" stroke-width="1.8" marker-end="url(#arrowAmber)" />
+        <line x1="546" y1="78" x2="464" y2="78" stroke="#875512" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#arrowAmber)" />
+        <text x="504" y="53" text-anchor="middle" font-size="8" font-weight="700" fill="#875512">3. Valida / Empresta</text>
+        <text x="504" y="92" text-anchor="middle" font-size="7.5" fill="#875512">4. bool / estado</text>
+      </svg>
+    </div>
+
+    <h2>Tabela Direta: Quem Chama Quem e Por Quê</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Origem → Destino</th>
+          <th style="width:30%;">Onde acontece no código</th>
+          <th style="width:52%;">Por que essa chamada existe?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>View → Controller</strong></td>
+          <td><code>Views/Painel/Index.cshtml</code><br /><code>&lt;form asp-controller="Painel" asp-action="CriarLocacao"&gt;</code></td>
+          <td>A View coleta os IDs selecionados pelo usuário e dispara um POST para o Controller. A View nunca decide se o empréstimo pode ocorrer.</td>
+        </tr>
+        <tr>
+          <td><strong>Controller → Repository</strong></td>
+          <td><code>LocacoesController.cs</code> / <code>PainelController.cs</code><br /><code>_repo.ExecutarEscrita(...)</code></td>
+          <td>O Controller busca a lista atual de livros, clientes, funcionários e locações em <code>banco_dados.json</code> e só grava se todas as regras passarem.</td>
+        </tr>
+        <tr>
+          <td><strong>Controller → Model</strong></td>
+          <td><code>LocacoesController.Criar</code>:<br /><code>funcionario.AutorizarLocacao(cliente, livro)</code> e <code>livro.Emprestar()</code></td>
+          <td>O Controller entrega os objetos para o Model validar a regra de negócio. Assim, API REST e Painel Web usam exatamente a mesma lógica.</td>
+        </tr>
+        <tr>
+          <td><strong>Model → Model</strong></td>
+          <td><code>Funcionario.AutorizarLocacao()</code> chama <code>cliente.PodeEmprestar()</code> e <code>livro.EstaDisponivel()</code></td>
+          <td>Cada classe do UML cuida do seu próprio estado: <code>Cliente</code> sabe se tem atraso; <code>Livro</code> sabe se está livre; <code>Funcionario</code> consolida a autorização.</td>
+        </tr>
+        <tr>
+          <td><strong>Controller → View</strong></td>
+          <td><code>PainelController.Index()</code>:<br /><code>return View("Index", viewModel);</code></td>
+          <td>O Controller empacota os dados prontos em <code>PainelBibliotecaViewModel</code> (com multas já calculadas) e entrega para a View renderizar o HTML.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout callout-terracota">
+      <h3>Dúvida clássica da turma: "A View chama o Model diretamente?"</h3>
+      <p style="margin-bottom:2pt;">
+        <strong>Depende do sentido — leitura sim, comando nunca:</strong>
+      </p>
+      <ul class="compact" style="font-size:8.3pt;">
+        <li><strong>Para exibir dados (leitura):</strong> a View declara <code>@model PainelBibliotecaViewModel</code> na linha 1 e lê propriedades e consultas puras como <code>livro.EstaDisponivel()</code> ou <code>cliente.PossuiLocacoesAtrasadas()</code> apenas para escolher o selo verde ou vermelho na tela.</li>
+        <li><strong>Para gravar ou mudar estado (escrita):</strong> a View <strong>nunca</strong> chama <code>livro.Emprestar()</code> nem abre o <code>banco_dados.json</code>. Ela sempre envia um formulário para o <code>PainelController</code>, que chama o Model, valida e persiste no repositório.</li>
+      </ul>
+    </div>
+
+    <div class="page-footer">
+      <span>Projeto Biblioteca MVC · C# (.NET 10)</span>
+      <span>Fluxo de Chamadas entre Camadas</span>
+    </div>
+  </section>
+
+  <!-- ==================== PÁGINA 3 ==================== -->
+  <section class="page">
+    <div class="page-header">
+      <span class="kicker">Código Real do Projeto · M, V, C e Persistência JSON</span>
+      <span class="pg-num">Página 3 de 4</span>
+    </div>
+
+    <h2>1. O Model guarda a regra (<code>Models/Funcionario.cs</code> e <code>Models/Livro.cs</code>)</h2>
+    <p>O Controller não altera <code>Disponivel = false</code> por conta própria; quem protege o estado do livro e do empréstimo são os métodos dos Models.</p>
+    <div class="grid-2">
+      <pre>// Models/Funcionario.cs
+public bool PodeRegistrarLocacao() =&gt; Ativo;
+
+public bool AutorizarLocacao(
+    Cliente cliente,
+    Livro livro) =&gt;
+    PodeRegistrarLocacao()
+    &amp;&amp; cliente.PodeEmprestar()
+    &amp;&amp; livro.EstaDisponivel();</pre>
+      <pre>// Models/Livro.cs
+public void Emprestar()
+{
+    if (!Disponivel)
+        throw new InvalidOperationException(
+            "O livro não está disponível.");
+
+    Disponivel = false;
+}</pre>
+    </div>
+
+    <h2>2. O Controller recebe, chama o Model e decide o retorno</h2>
+    <p>Em <code>Controllers/LocacoesController.cs</code>, o método <code>Criar</code> envia os dados recebidos para os Models validarem antes de gravar no JSON:</p>
+    <pre>// Controllers/LocacoesController.cs (trecho de POST /api/locacoes)
+if (!funcionario.PodeRegistrarLocacao())
+    return ((null, BadRequest(new ErroResposta("Funcionário inativo não pode registrar locação."))), false);
+
+if (cliente.PossuiLocacoesAtrasadas())
+    return ((null, Conflict(new ErroResposta("Cliente possui locações em atraso e não pode realizar novo empréstimo."))), false);
+
+if (!livro.EstaDisponivel())
+    return ((null, Conflict(new ErroResposta("O livro selecionado já está emprestado e indisponível."))), false);
+
+if (!funcionario.AutorizarLocacao(cliente, livro))
+    return ((null, Conflict(new ErroResposta("A locação não foi autorizada pelas regras da biblioteca."))), false);
+
+livro.Emprestar(); // Controller manda o Model mudar seu próprio estado
+db.Locacoes.Add(novaLocacao);
+return ((novaLocacao, null), true); // 'true' instrui o BibliotecaRepository a salvar o banco_dados.json</pre>
+
+    <h2>3. A View envia ações ao Controller e exibe o ViewModel recebido</h2>
+    <div class="grid-2">
+      <div>
+        <pre>// Views/Painel/Index.cshtml
+@model PainelBibliotecaViewModel
+
+&lt;form asp-controller="Painel"
+      asp-action="CriarLocacao" method="post"&gt;
+  &lt;select id="IdLivro" name="IdLivro"&gt;
+    @foreach (var livro in Model.Livros)
+    {
+      &lt;option value="@livro.Id"&gt;
+        #@livro.Id — @livro.Titulo
+      &lt;/option&gt;
+    }
+  &lt;/select&gt;
+  &lt;button type="submit"&gt;
+    Autorizar e Emprestar
+  &lt;/button&gt;
+&lt;/form&gt;</pre>
+      </div>
+      <div class="card-soft">
+        <h3>Por que usar <code>PainelBibliotecaViewModel</code>?</h3>
+        <p style="font-size:8.2pt;">
+          Na tabela de locações, o JSON guarda apenas <code>idLivro: 2</code> e <code>idCliente: 1</code>.
+          Em vez de forçar a View a cruzar listas e calcular multas, o <code>PainelController</code> monta o
+          <code>PainelBibliotecaViewModel</code> com <code>TituloLivro</code>, <code>NomeCliente</code> e
+          <code>MultaAtual</code> já resolvidos.
+        </p>
+        <p style="font-size:8.2pt; margin:0;">
+          Isso mantém o arquivo <code>.cshtml</code> curto e restrito à renderização HTML.
+        </p>
+      </div>
+    </div>
+
+    <h2>4. Como o Banco Fake JSON Funciona (<code>Data/banco_dados.json</code>)</h2>
+    <div class="grid-2">
+      <div class="callout callout-ambar">
+        <h3>Referência circular evitada com <code>[JsonIgnore]</code></h3>
+        <p style="font-size:8.1pt; margin-bottom:2.5pt;">
+          <code>Cliente</code> precisa da lista <code>Locacoes</code> para rodar <code>PossuiLocacoesAtrasadas()</code>.
+          Se salvássemos essa lista dentro de cada cliente no JSON, os dados ficariam duplicados.
+        </p>
+        <p style="font-size:8.1pt; margin:0;">
+          <strong>Solução:</strong> <code>[JsonIgnore]</code> em <code>Cliente.Locacoes</code> impede a gravação repetida,
+          e <code>BibliotecaRepository.CarregarInterno()</code> preenche a lista em memória ao ler <code>banco_dados.json</code>.
+        </p>
+      </div>
+      <div class="callout callout-verde">
+        <h3>Dados iniciais prontos para testar todas as regras</h3>
+        <ul class="compact" style="font-size:8pt;">
+          <li><strong>Livros (4):</strong> #1 O Senhor dos Anéis (livre), #2 1984 (emprestado), #3 Código Limpo, #4 Capitães da Areia.</li>
+          <li><strong>Clientes (3):</strong> #1 Ana Paula (locação #1 atrasada), #2 Bruno (livre), #3 Carlos (inativo).</li>
+          <li><strong>Funcionários (2):</strong> #1 Fernanda (ativa), #2 Marcos (inativo).</li>
+          <li><strong>Locações (2):</strong> #1 atrasada (multa R$ 2,50/dia) e #2 já devolvida.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>Projeto Biblioteca MVC · C# (.NET 10)</span>
+      <span>Código Real e Persistência JSON</span>
+    </div>
+  </section>
+
+  <!-- ==================== PÁGINA 4 ==================== -->
+  <section class="page">
+    <div class="page-header">
+      <span class="kicker">Roteiro de Fala (5 min) · Endpoints · Checklist</span>
+      <span class="pg-num">Página 4 de 4</span>
+    </div>
+
+    <h2>Roteiro Pronto para Apresentar aos Alunos (até 5 minutos)</h2>
+
+    <div class="script-block">
+      <div class="script-head">
+        <strong>Bloco 1 — Abertura e Estrutura MVC</strong>
+        <span>0:00 – 0:40 (40s)</span>
+      </div>
+      <div class="script-screen"><strong>Na tela:</strong> Pastas <code>Models/</code>, <code>Views/</code>, <code>Controllers/</code> e <code>Data/</code> no VS Code.</div>
+      <p class="script-say">
+        "Pessoal, construímos uma API e um Painel de Biblioteca em C# usando ASP.NET Core MVC no .NET 10.
+        Em vez de banco SQL nesta etapa, os dados ficam salvos em um banco fake em <code>Data/banco_dados.json</code>.
+        As regras do diagrama UML ficam nas quatro classes dentro de <code>Models/</code>: Livro, Cliente, Funcionário e Locação."
+      </p>
+    </div>
+
+    <div class="script-block">
+      <div class="script-head">
+        <strong>Bloco 2 — Explicando quem chama quem no MVC</strong>
+        <span>0:40 – 2:00 (1m20s)</span>
+      </div>
+      <div class="script-screen"><strong>Na tela:</strong> <code>PainelController.cs</code> ao lado de <code>Views/Painel/Index.cshtml</code>.</div>
+      <p class="script-say">
+        "No MVC, quem recebe qualquer pedido é o Controller. Quando o usuário envia o formulário na View
+        <code>Index.cshtml</code>, ele dispara um POST para o <code>PainelController</code>. O Controller pede os dados ao
+        repositório JSON, entrega para o Model validar — com <code>AutorizarLocacao()</code> — e, se tudo passar,
+        salva no arquivo e devolve a View atualizada usando um ViewModel. A View nunca altera o banco nem o Model direto."
+      </p>
+    </div>
+
+    <div class="script-block">
+      <div class="script-head">
+        <strong>Bloco 3 — Banco JSON e o truque do [JsonIgnore]</strong>
+        <span>2:00 – 2:45 (45s)</span>
+      </div>
+      <div class="script-screen"><strong>Na tela:</strong> <code>Data/banco_dados.json</code> e <code>Models/Cliente.cs</code>.</div>
+      <p class="script-say">
+        "Olhem o <code>banco_dados.json</code>: ele guarda listas separadas de livros, clientes, funcionários e locações.
+        Na classe <code>Cliente</code>, usamos <code>[JsonIgnore]</code> na lista de locações para não duplicar dados no arquivo,
+        e o <code>BibliotecaRepository</code> preenche essa lista em memória ao ler o JSON, mantendo <code>PossuiLocacoesAtrasadas()</code> funcionando."
+      </p>
+    </div>
+
+    <div class="script-block">
+      <div class="script-head">
+        <strong>Bloco 4 — Demonstração ao vivo (API + Painel)</strong>
+        <span>2:45 – 4:35 (1m50s)</span>
+      </div>
+      <div class="script-screen"><strong>Na tela:</strong> Postman/Insomnia + navegador em <code>http://localhost:5216</code>.</div>
+      <p class="script-say">
+        "Rodando <code>dotnet run</code>, temos a API em <code>/api</code> e o painel em <code>/</code> compartilhando o mesmo JSON.
+        Primeiro mostramos os bloqueios: emprestar para a Cliente 1 (atrasada) dá <code>409 Conflict</code>;
+        Funcionário 2 inativo dá <code>400 Bad Request</code>; Livro 2 já emprestado dá <code>409</code>.
+        Depois emprestamos o Livro 1 para o Cliente 2 pelo Funcionário 1 (<code>201 Created</code>) e o livro vira indisponível.
+        Por fim, devolvemos a locação 1 em <code>PUT /api/locacoes/1/devolucao</code>: o Model calcula a multa e libera o livro 2."
+      </p>
+    </div>
+
+    <div class="script-block">
+      <div class="script-head">
+        <strong>Bloco 5 — Encerramento</strong>
+        <span>4:35 – 5:00 (25s)</span>
+      </div>
+      <div class="script-screen"><strong>Na tela:</strong> Botão "Restaurar banco JSON" no painel (ou <code>POST /api/resetar</code>).</div>
+      <p class="script-say">
+        "Com o MVC bem separado, a mesma regra no Model atende tanto a View HTML quanto os endpoints JSON da API.
+        Para repetir a demonstração, basta chamar <code>/api/resetar</code> e o arquivo JSON volta ao estado inicial. Obrigado!"
+      </p>
+    </div>
+
+    <div class="grid-rotas-doc">
+      <div class="card">
+        <h3>Principais Endpoints da API</h3>
+        <table class="table-compact">
+          <thead>
+            <tr>
+              <th style="width:57%;">Rota</th>
+              <th style="width:43%;">Ação / Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>GET /api/livros?autor=...</code></td><td>Lista ou filtra livros (200)</td></tr>
+            <tr><td><code>POST /api/livros</code></td><td>Valida e cria livro (201 / 400)</td></tr>
+            <tr><td><code>DELETE /api/livros/{id}</code></td><td>Exclui ou bloqueia vínculo (204 / 409)</td></tr>
+            <tr><td><code>GET /api/clientes/{id}/locacoes</code></td><td>Sub-recurso de locações (200 / 404)</td></tr>
+            <tr><td><code>GET /api/locacoes/{id}/multa</code></td><td>Calcula atraso e multa (200)</td></tr>
+            <tr><td><code>POST /api/locacoes</code></td><td>Aplica regras UML (201 / 400 / 409)</td></tr>
+            <tr><td><code>PUT /api/locacoes/{id}/devolucao</code></td><td>Calcula multa e libera livro (200 / 409)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout callout-azul">
+        <h3>Checklist Antes da Apresentação</h3>
+        <ul class="compact" style="font-size:8pt;">
+          <li>Rodar <code>dotnet run</code> na pasta <code>biblioteca</code>.</li>
+          <li>Abrir o navegador em <code>http://localhost:5216/</code>.</li>
+          <li>Importar <code>Biblioteca.Api.postman_collection.json</code> no Postman ou Insomnia (ou abrir <code>Biblioteca.Api.http</code> no VS Code).</li>
+          <li>Deixar <code>Data/banco_dados.json</code> aberto no editor para mostrar as gravações acontecendo no disco.</li>
+          <li>Clicar em <strong>Restaurar banco JSON</strong> (ou enviar <code>POST /api/resetar</code>) antes de iniciar a demo.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>Projeto Biblioteca MVC · C# (.NET 10)</span>
+      <span>Roteiro de Apresentação (5 min)</span>
+    </div>
+  </section>
+
+</body>
+</html>

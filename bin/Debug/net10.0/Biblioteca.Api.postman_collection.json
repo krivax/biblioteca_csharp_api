@@ -1,0 +1,416 @@
+{
+  "info": {
+    "_postman_id": "9f3d9a8e-3c1a-4f0b-91d4-202611270001",
+    "name": "Biblioteca MVC API (.NET 10)",
+    "description": "Coleção de testes da API REST de Biblioteca em ASP.NET Core MVC com banco JSON fake.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5216"
+    }
+  ],
+  "item": [
+    {
+      "name": "0 - Status e Reset",
+      "item": [
+        {
+          "name": "0.1 Status da API (200 OK)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api",
+              "host": ["{{baseUrl}}"],
+              "path": ["api"]
+            }
+          }
+        },
+        {
+          "name": "0.2 Restaurar Banco JSON (200 OK)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/resetar",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "resetar"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "1 - Livros",
+      "item": [
+        {
+          "name": "1.1 Listar Livros (200 OK)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/livros",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "livros"]
+            }
+          }
+        },
+        {
+          "name": "1.2 Filtrar por Autor (200 OK)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/livros?autor=tolkien",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "livros"],
+              "query": [
+                {
+                  "key": "autor",
+                  "value": "tolkien"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "1.3 Buscar Livro Inexistente (404 Not Found)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/livros/999",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "livros", "999"]
+            }
+          }
+        },
+        {
+          "name": "1.4 Cadastrar Livro Válido (201 Created)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Dom Casmurro\",\n  \"autor\": \"Machado de Assis\",\n  \"isbn\": \"978-8535902778\",\n  \"anoPublicacao\": 1899\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/livros",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "livros"]
+            }
+          }
+        },
+        {
+          "name": "1.5 Cadastrar Livro Sem Título (400 Bad Request)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"\",\n  \"autor\": \"Machado de Assis\",\n  \"isbn\": \"978-8535902778\",\n  \"anoPublicacao\": 1899\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/livros",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "livros"]
+            }
+          }
+        },
+        {
+          "name": "1.6 Atualizar Livro 5 (200 OK)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Dom Casmurro (Edição Revisada)\",\n  \"autor\": \"Machado de Assis\",\n  \"isbn\": \"978-8535902778\",\n  \"anoPublicacao\": 1899\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/livros/5",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "livros", "5"]
+            }
+          }
+        },
+        {
+          "name": "1.7 Excluir Livro 2 com Locação (409 Conflict)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/livros/2",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "livros", "2"]
+            }
+          }
+        },
+        {
+          "name": "1.8 Excluir Livro 5 (204 No Content)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/livros/5",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "livros", "5"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2 - Clientes",
+      "item": [
+        {
+          "name": "2.1 Listar Clientes (200 OK)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/clientes",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "clientes"]
+            }
+          }
+        },
+        {
+          "name": "2.2 Locações do Cliente 1 (200 OK)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/clientes/1/locacoes",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "clientes", "1", "locacoes"]
+            }
+          }
+        },
+        {
+          "name": "2.3 Cadastrar Cliente (201 Created)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Mariana Alves Duarte\",\n  \"cpf\": \"444.555.666-77\",\n  \"email\": \"mariana.duarte@faculdade.edu.br\",\n  \"ativo\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/clientes",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "clientes"]
+            }
+          }
+        },
+        {
+          "name": "2.4 Cadastrar Cliente CPF Duplicado (409 Conflict)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Cadastro Duplicado\",\n  \"cpf\": \"111.222.333-44\",\n  \"email\": \"duplicado@faculdade.edu.br\",\n  \"ativo\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/clientes",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "clientes"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3 - Funcionários",
+      "item": [
+        {
+          "name": "3.1 Listar Funcionários (200 OK)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/funcionarios",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "funcionarios"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4 - Locações e Regras UML",
+      "item": [
+        {
+          "name": "4.1 Consultar Multa Locação 1 (200 OK)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/locacoes/1/multa?valorDiario=2.50",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "locacoes", "1", "multa"],
+              "query": [
+                {
+                  "key": "valorDiario",
+                  "value": "2.50"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "4.2 Bloqueio: Cliente 1 com Atraso (409 Conflict)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idLivro\": 1,\n  \"idCliente\": 1,\n  \"idFuncionario\": 1,\n  \"prazoDias\": 7\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/locacoes",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "locacoes"]
+            }
+          }
+        },
+        {
+          "name": "4.3 Bloqueio: Funcionário 2 Inativo (400 Bad Request)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idLivro\": 1,\n  \"idCliente\": 2,\n  \"idFuncionario\": 2,\n  \"prazoDias\": 7\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/locacoes",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "locacoes"]
+            }
+          }
+        },
+        {
+          "name": "4.4 Bloqueio: Livro 2 Indisponível (409 Conflict)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idLivro\": 2,\n  \"idCliente\": 2,\n  \"idFuncionario\": 1,\n  \"prazoDias\": 7\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/locacoes",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "locacoes"]
+            }
+          }
+        },
+        {
+          "name": "4.5 Locação Válida (201 Created)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idLivro\": 1,\n  \"idCliente\": 2,\n  \"idFuncionario\": 1,\n  \"prazoDias\": 7\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/locacoes",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "locacoes"]
+            }
+          }
+        },
+        {
+          "name": "4.6 Conferir Livro 1 Indisponível (200 OK)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/livros/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "livros", "1"]
+            }
+          }
+        },
+        {
+          "name": "4.7 Devolver Locação 1 com Multa (200 OK)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/locacoes/1/devolucao?valorDiario=2.50",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "locacoes", "1", "devolucao"],
+              "query": [
+                {
+                  "key": "valorDiario",
+                  "value": "2.50"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "4.8 Conferir Livro 2 Liberado (200 OK)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/livros/2",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "livros", "2"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

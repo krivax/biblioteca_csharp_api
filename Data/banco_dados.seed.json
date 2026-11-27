@@ -1,0 +1,95 @@
+{
+  "livros": [
+    {
+      "id": 1,
+      "titulo": "O Senhor dos Anéis: A Sociedade do Anel",
+      "autor": "J.R.R. Tolkien",
+      "isbn": "978-8595084759",
+      "anoPublicacao": 1954,
+      "disponivel": true
+    },
+    {
+      "id": 2,
+      "titulo": "1984",
+      "autor": "George Orwell",
+      "isbn": "978-8535914849",
+      "anoPublicacao": 1949,
+      "disponivel": false
+    },
+    {
+      "id": 3,
+      "titulo": "Código Limpo",
+      "autor": "Robert C. Martin",
+      "isbn": "978-8576082675",
+      "anoPublicacao": 2008,
+      "disponivel": true
+    },
+    {
+      "id": 4,
+      "titulo": "Capitães da Areia",
+      "autor": "Jorge Amado",
+      "isbn": "978-8535914061",
+      "anoPublicacao": 1937,
+      "disponivel": true
+    }
+  ],
+  "clientes": [
+    {
+      "id": 1,
+      "nome": "Ana Paula Souza",
+      "cpf": "111.222.333-44",
+      "email": "ana.souza@faculdade.edu.br",
+      "ativo": true
+    },
+    {
+      "id": 2,
+      "nome": "Bruno Henrique Lima",
+      "cpf": "222.333.444-55",
+      "email": "bruno.lima@faculdade.edu.br",
+      "ativo": true
+    },
+    {
+      "id": 3,
+      "nome": "Carlos Eduardo Mendes",
+      "cpf": "333.444.555-66",
+      "email": "carlos.mendes@faculdade.edu.br",
+      "ativo": false
+    }
+  ],
+  "funcionarios": [
+    {
+      "id": 1,
+      "nome": "Fernanda Ribeiro",
+      "matricula": "FUNC-001",
+      "cargo": "Bibliotecária",
+      "ativo": true
+    },
+    {
+      "id": 2,
+      "nome": "Marcos Vinicius Costa",
+      "matricula": "FUNC-002",
+      "cargo": "Auxiliar de Acervo",
+      "ativo": false
+    }
+  ],
+  "locacoes": [
+    {
+      "id": 1,
+      "idLivro": 2,
+      "idCliente": 1,
+      "idFuncionario": 1,
+      "dataEmprestimo": "2026-11-17T00:00:00",
+      "dataPrevistaDevolucao": "2026-11-24T00:00:00",
+      "dataDevolucao": null
+    },
+    {
+      "id": 2,
+      "idLivro": 3,
+      "idCliente": 2,
+      "idFuncionario": 1,
+      "dataEmprestimo": "2026-11-01T00:00:00",
+      "dataPrevistaDevolucao": "2026-11-08T00:00:00",
+      "dataDevolucao": "2026-11-06T00:00:00"
+    }
+  ]
+}

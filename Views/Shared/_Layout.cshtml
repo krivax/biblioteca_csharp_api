@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — Biblioteca MVC</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="topo">
+        <div class="container topo-conteudo">
+            <div>
+                <p class="eyebrow">ASP.NET Core MVC · Persistência em JSON</p>
+                <h1>Biblioteca — Sistema MVC em C#</h1>
+            </div>
+            <div class="topo-acoes">
+                <a class="btn-secundario" href="/api" target="_blank" rel="noopener">Status JSON (/api)</a>
+                <form asp-controller="Painel" asp-action="Resetar" method="post" class="inline-form">
+                    <button type="submit" class="btn-secundario">Restaurar banco JSON</button>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <main class="container principal">
+        @RenderBody()
+    </main>
+
+    <footer class="rodape">
+        <div class="container">
+            <span>Fonte de dados: <code>Data/banco_dados.json</code> · Endpoints REST em <code>/api/*</code></span>
+        </div>
+    </footer>
+</body>
+</html>

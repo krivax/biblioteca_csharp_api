@@ -1,0 +1,339 @@
+@model PainelBibliotecaViewModel
+@{
+    ViewData["Title"] = "Painel da Biblioteca";
+}
+
+@if (!string.IsNullOrWhiteSpace(Model.MensagemSucesso))
+{
+    <div class="alerta alerta-sucesso" role="status">@Model.MensagemSucesso</div>
+}
+
+@if (!string.IsNullOrWhiteSpace(Model.MensagemErro))
+{
+    <div class="alerta alerta-erro" role="alert">@Model.MensagemErro</div>
+}
+
+<section class="grade-duas-colunas">
+    <article class="cartao">
+        <div class="cartao-cabecalho">
+            <h2>Registrar Locação</h2>
+            <span class="tag">POST /painel/locacoes</span>
+        </div>
+        <p class="ajuda">
+            Envia os IDs para o <strong>PainelController</strong>, que consulta <code>Funcionario.AutorizarLocacao()</code>,
+            <code>Cliente.PossuiLocacoesAtrasadas()</code> e <code>Livro.Emprestar()</code> antes de gravar no JSON.
+        </p>
+
+        <form asp-controller="Painel" asp-action="CriarLocacao" method="post" class="formulario">
+            <div class="campo">
+                <label for="IdLivro">Livro</label>
+                <select id="IdLivro" name="IdLivro" required>
+                    @foreach (var livro in Model.Livros)
+                    {
+                        var status = livro.EstaDisponivel() ? "Disponível" : "Emprestado";
+                        <option value="@livro.Id">#@livro.Id — @livro.Titulo (@status)</option>
+                    }
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="IdCliente">Cliente</label>
+                <select id="IdCliente" name="IdCliente" required>
+                    @foreach (var cliente in Model.Clientes)
+                    {
+                        var statusCliente = !cliente.Ativo
+                            ? "Inativo"
+                            : cliente.PossuiLocacoesAtrasadas()
+                                ? "Com atraso"
+                                : "Liberado";
+                        <option value="@cliente.Id">#@cliente.Id — @cliente.Nome (@statusCliente)</option>
+                    }
+                </select>
+            </div>
+
+            <div class="campo-linha">
+                <div class="campo">
+                    <label for="IdFuncionario">Funcionário</label>
+                    <select id="IdFuncionario" name="IdFuncionario" required>
+                        @foreach (var func in Model.Funcionarios)
+                        {
+                            var statusFunc = func.PodeRegistrarLocacao() ? "Ativo" : "Inativo";
+                            <option value="@func.Id">#@func.Id — @func.Nome (@statusFunc)</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="campo campo-curto">
+                    <label for="PrazoDias">Prazo (dias)</label>
+                    <input id="PrazoDias" name="PrazoDias" type="number" min="1" max="60" value="7" required />
+                </div>
+            </div>
+
+            <button type="submit" class="btn-primario">Autorizar e Emprestar</button>
+        </form>
+    </article>
+
+    <article class="cartao">
+        <div class="cartao-cabecalho">
+            <h2>Cadastrar Livro</h2>
+            <span class="tag">POST /painel/livros</span>
+        </div>
+        <p class="ajuda">
+            O Model <code>Livro.Validar()</code> confere os campos obrigatórios e o ano de publicação antes de atualizar o acervo.
+        </p>
+
+        <form asp-controller="Painel" asp-action="CriarLivro" method="post" class="formulario">
+            <div class="campo">
+                <label for="Titulo">Título</label>
+                <input id="Titulo" name="Titulo" type="text" placeholder="Ex.: Dom Casmurro" required />
+            </div>
+
+            <div class="campo">
+                <label for="Autor">Autor</label>
+                <input id="Autor" name="Autor" type="text" placeholder="Ex.: Machado de Assis" required />
+            </div>
+
+            <div class="campo-linha">
+                <div class="campo">
+                    <label for="Isbn">ISBN</label>
+                    <input id="Isbn" name="Isbn" type="text" placeholder="978-8535902778" required />
+                </div>
+
+                <div class="campo campo-curto">
+                    <label for="AnoPublicacao">Ano</label>
+                    <input id="AnoPublicacao" name="AnoPublicacao" type="number" min="1000" max="2030" value="1899" required />
+                </div>
+            </div>
+
+            <button type="submit" class="btn-primario">Salvar no Acervo</button>
+        </form>
+    </article>
+</section>
+
+<section class="cartao espaco-acima">
+    <div class="cartao-cabecalho">
+        <h2>Locações Registradas (@Model.Locacoes.Count)</h2>
+        <span class="tag">Multa padrão: R$ @Model.ValorMultaDiariaPadrao.ToString("F2")/dia</span>
+    </div>
+
+    @if (!Model.Locacoes.Any())
+    {
+        <p class="vazio">Nenhuma locação cadastrada até o momento.</p>
+    }
+    else
+    {
+        <div class="tabela-rolagem">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Livro</th>
+                        <th>Cliente</th>
+                        <th>Funcionário</th>
+                        <th>Empréstimo</th>
+                        <th>Prev. Devolução</th>
+                        <th>Status / Multa</th>
+                        <th>Ação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var loc in Model.Locacoes)
+                    {
+                        <tr>
+                            <td>#@loc.Id</td>
+                            <td><strong>@loc.TituloLivro</strong></td>
+                            <td>@loc.NomeCliente</td>
+                            <td>@loc.NomeFuncionario</td>
+                            <td>@loc.DataEmprestimo.ToString("dd/MM/yyyy")</td>
+                            <td>@loc.DataPrevistaDevolucao.ToString("dd/MM/yyyy")</td>
+                            <td>
+                                @if (loc.EstaDevolvida)
+                                {
+                                    <span class="selo selo-neutro">
+                                        Devolvida em @loc.DataDevolucao?.ToString("dd/MM/yyyy")
+                                        @if (loc.MultaAtual > 0)
+                                        {
+                                            <text> (Multa: R$ @loc.MultaAtual.ToString("F2"))</text>
+                                        }
+                                    </span>
+                                }
+                                else if (loc.EstaAtrasada)
+                                {
+                                    <span class="selo selo-atraso">
+                                        @loc.DiasAtraso dia(s) de atraso · R$ @loc.MultaAtual.ToString("F2")
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="selo selo-ok">Em dia</span>
+                                }
+                            </td>
+                            <td>
+                                @if (!loc.EstaDevolvida)
+                                {
+                                    <form asp-controller="Painel" asp-action="DevolverLocacao" asp-route-id="@loc.Id" method="post" class="inline-form">
+                                        <button type="submit" class="btn-pequeno">Devolver</button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <span class="texto-suave">Encerrada</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>
+
+<section class="cartao espaco-acima">
+    <div class="cartao-cabecalho">
+        <h2>Acervo de Livros (@Model.Livros.Count)</h2>
+        <span class="tag">GET /api/livros</span>
+    </div>
+    <div class="tabela-rolagem">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Título</th>
+                    <th>Autor</th>
+                    <th>ISBN</th>
+                    <th>Ano</th>
+                    <th>Situação</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var livro in Model.Livros)
+                {
+                    <tr>
+                        <td>#@livro.Id</td>
+                        <td><strong>@livro.Titulo</strong></td>
+                        <td>@livro.Autor</td>
+                        <td><code>@livro.Isbn</code></td>
+                        <td>@livro.AnoPublicacao</td>
+                        <td>
+                            @if (livro.EstaDisponivel())
+                            {
+                                <span class="selo selo-ok">Disponível</span>
+                            }
+                            else
+                            {
+                                <span class="selo selo-atraso">Emprestado</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="grade-duas-colunas espaco-acima">
+    <article class="cartao">
+        <div class="cartao-cabecalho">
+            <h2>Clientes (@Model.Clientes.Count)</h2>
+            <span class="tag">GET /api/clientes</span>
+        </div>
+        <div class="tabela-rolagem">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>CPF</th>
+                        <th>Situação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var cliente in Model.Clientes)
+                    {
+                        <tr>
+                            <td>#@cliente.Id</td>
+                            <td>
+                                <strong>@cliente.Nome</strong><br />
+                                <span class="texto-suave">@cliente.Email</span>
+                            </td>
+                            <td><code>@cliente.Cpf</code></td>
+                            <td>
+                                @if (!cliente.Ativo)
+                                {
+                                    <span class="selo selo-neutro">Inativo</span>
+                                }
+                                else if (cliente.PossuiLocacoesAtrasadas())
+                                {
+                                    <span class="selo selo-atraso">Bloqueado (atraso)</span>
+                                }
+                                else
+                                {
+                                    <span class="selo selo-ok">Liberado</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </article>
+
+    <article class="cartao">
+        <div class="cartao-cabecalho">
+            <h2>Funcionários (@Model.Funcionarios.Count)</h2>
+            <span class="tag">GET /api/funcionarios</span>
+        </div>
+        <div class="tabela-rolagem">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>Matrícula</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var func in Model.Funcionarios)
+                    {
+                        <tr>
+                            <td>#@func.Id</td>
+                            <td>
+                                <strong>@func.Nome</strong><br />
+                                <span class="texto-suave">@func.Cargo</span>
+                            </td>
+                            <td><code>@func.Matricula</code></td>
+                            <td>
+                                @if (func.PodeRegistrarLocacao())
+                                {
+                                    <span class="selo selo-ok">Ativo</span>
+                                }
+                                else
+                                {
+                                    <span class="selo selo-neutro">Inativo</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </article>
+</section>
+
+<section class="cartao espaco-acima">
+    <div class="cartao-cabecalho">
+        <h2>Referência Rápida da API REST</h2>
+        <span class="tag">Controllers [ApiController]</span>
+    </div>
+    <div class="grade-rotas">
+        <div><code>GET /api</code> — Status da API</div>
+        <div><code>POST /api/resetar</code> — Restaura seed JSON</div>
+        <div><code>GET /api/livros?autor=tolkien</code> — Filtro por autor</div>
+        <div><code>POST /api/livros</code> — Cadastra livro (201)</div>
+        <div><code>GET /api/clientes/1/locacoes</code> — Sub-recurso</div>
+        <div><code>GET /api/locacoes/1/multa?valorDiario=2.50</code> — Calcula multa</div>
+        <div><code>POST /api/locacoes</code> — Registra empréstimo</div>
+        <div><code>PUT /api/locacoes/1/devolucao</code> — Devolve e libera livro</div>
+    </div>
+</section>

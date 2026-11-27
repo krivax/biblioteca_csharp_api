@@ -1,0 +1,499 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-11-27T13:55:00.000Z",
+  "__export_source": "insomnia.desktop.app:v9.0.0",
+  "resources": [
+    {
+      "_id": "wrk_biblioteca_mvc",
+      "parentId": null,
+      "name": "Biblioteca MVC API (.NET 10)",
+      "description": "Coleção nativa Insomnia para a API REST de Biblioteca em ASP.NET Core MVC com banco JSON fake.",
+      "scope": "collection",
+      "_type": "workspace"
+    },
+    {
+      "_id": "env_biblioteca_base",
+      "parentId": "wrk_biblioteca_mvc",
+      "name": "Base Environment",
+      "data": {
+        "baseUrl": "http://localhost:5216"
+      },
+      "_type": "environment"
+    },
+    {
+      "_id": "fld_0_status",
+      "parentId": "wrk_biblioteca_mvc",
+      "name": "0 - Status e Reset",
+      "metaSortKey": 100,
+      "_type": "request_group"
+    },
+    {
+      "_id": "fld_1_livros",
+      "parentId": "wrk_biblioteca_mvc",
+      "name": "1 - Livros",
+      "metaSortKey": 200,
+      "_type": "request_group"
+    },
+    {
+      "_id": "fld_2_clientes",
+      "parentId": "wrk_biblioteca_mvc",
+      "name": "2 - Clientes",
+      "metaSortKey": 300,
+      "_type": "request_group"
+    },
+    {
+      "_id": "fld_3_funcionarios",
+      "parentId": "wrk_biblioteca_mvc",
+      "name": "3 - Funcionários",
+      "metaSortKey": 400,
+      "_type": "request_group"
+    },
+    {
+      "_id": "fld_4_locacoes",
+      "parentId": "wrk_biblioteca_mvc",
+      "name": "4 - Locações e Regras UML",
+      "metaSortKey": 500,
+      "_type": "request_group"
+    },
+    {
+      "_id": "req_01_status",
+      "parentId": "fld_0_status",
+      "name": "0.1 Status da API (200 OK)",
+      "method": "GET",
+      "url": "{{ _.baseUrl }}/api",
+      "parameters": [],
+      "headers": [],
+      "body": {},
+      "metaSortKey": 101,
+      "_type": "request"
+    },
+    {
+      "_id": "req_02_resetar",
+      "parentId": "fld_0_status",
+      "name": "0.2 Restaurar Banco JSON (200 OK)",
+      "method": "POST",
+      "url": "{{ _.baseUrl }}/api/resetar",
+      "parameters": [],
+      "headers": [],
+      "body": {},
+      "metaSortKey": 102,
+      "_type": "request"
+    },
+    {
+      "_id": "req_11_livros_listar",
+      "parentId": "fld_1_livros",
+      "name": "1.1 Listar Livros (200 OK)",
+      "method": "GET",
+      "url": "{{ _.baseUrl }}/api/livros",
+      "parameters": [],
+      "headers": [],
+      "body": {},
+      "metaSortKey": 201,
+      "_type": "request"
+    },
+    {
+      "_id": "req_12_livros_filtro",
+      "parentId": "fld_1_livros",
+      "name": "1.2 Filtrar Livros por Autor (200 OK)",
+      "method": "GET",
+      "url": "{{ _.baseUrl }}/api/livros",
+      "parameters": [
+        {
+          "name": "autor",
+          "value": "tolkien"
+        }
+      ],
+      "headers": [],
+      "body": {},
+      "metaSortKey": 202,
+      "_type": "request"
+    },
+    {
+      "_id": "req_13_livros_404",
+      "parentId": "fld_1_livros",
+      "name": "1.3 Buscar Livro Inexistente (404 Not Found)",
+      "method": "GET",
+      "url": "{{ _.baseUrl }}/api/livros/999",
+      "parameters": [],
+      "headers": [],
+      "body": {},
+      "metaSortKey": 203,
+      "_type": "request"
+    },
+    {
+      "_id": "req_14_livros_criar_ok",
+      "parentId": "fld_1_livros",
+      "name": "1.4 Cadastrar Livro Válido — ID 5 (201 Created)",
+      "method": "POST",
+      "url": "{{ _.baseUrl }}/api/livros",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"Dom Casmurro\",\n  \"autor\": \"Machado de Assis\",\n  \"isbn\": \"978-8535902778\",\n  \"anoPublicacao\": 1899\n}"
+      },
+      "metaSortKey": 204,
+      "_type": "request"
+    },
+    {
+      "_id": "req_15_livros_criar_400",
+      "parentId": "fld_1_livros",
+      "name": "1.5 Cadastrar Livro Sem Título (400 Bad Request)",
+      "method": "POST",
+      "url": "{{ _.baseUrl }}/api/livros",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"\",\n  \"autor\": \"Machado de Assis\",\n  \"isbn\": \"978-8535902778\",\n  \"anoPublicacao\": 1899\n}"
+      },
+      "metaSortKey": 205,
+      "_type": "request"
+    },
+    {
+      "_id": "req_16_livros_atualizar",
+      "parentId": "fld_1_livros",
+      "name": "1.6 Atualizar Livro 5 (200 OK)",
+      "method": "PUT",
+      "url": "{{ _.baseUrl }}/api/livros/5",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"Dom Casmurro (Edição Revisada)\",\n  \"autor\": \"Machado de Assis\",\n  \"isbn\": \"978-8535902778\",\n  \"anoPublicacao\": 1899\n}"
+      },
+      "metaSortKey": 206,
+      "_type": "request"
+    },
+    {
+      "_id": "req_17_livros_excluir_409",
+      "parentId": "fld_1_livros",
+      "name": "1.7 Excluir Livro 2 com Locação (409 Conflict)",
+      "method": "DELETE",
+      "url": "{{ _.baseUrl }}/api/livros/2",
+      "parameters": [],
+      "headers": [],
+      "body": {},
+      "metaSortKey": 207,
+      "_type": "request"
+    },
+    {
+      "_id": "req_18_livros_excluir_204",
+      "parentId": "fld_1_livros",
+      "name": "1.8 Excluir Livro 5 (204 No Content)",
+      "method": "DELETE",
+      "url": "{{ _.baseUrl }}/api/livros/5",
+      "parameters": [],
+      "headers": [],
+      "body": {},
+      "metaSortKey": 208,
+      "_type": "request"
+    },
+    {
+      "_id": "req_21_clientes_listar",
+      "parentId": "fld_2_clientes",
+      "name": "2.1 Listar Clientes (200 OK)",
+      "method": "GET",
+      "url": "{{ _.baseUrl }}/api/clientes",
+      "parameters": [],
+      "headers": [],
+      "body": {},
+      "metaSortKey": 301,
+      "_type": "request"
+    },
+    {
+      "_id": "req_22_clientes_locacoes",
+      "parentId": "fld_2_clientes",
+      "name": "2.2 Sub-recurso: Locações do Cliente 1 (200 OK)",
+      "method": "GET",
+      "url": "{{ _.baseUrl }}/api/clientes/1/locacoes",
+      "parameters": [],
+      "headers": [],
+      "body": {},
+      "metaSortKey": 302,
+      "_type": "request"
+    },
+    {
+      "_id": "req_23_clientes_criar_ok",
+      "parentId": "fld_2_clientes",
+      "name": "2.3 Cadastrar Cliente Válido — ID 4 (201 Created)",
+      "method": "POST",
+      "url": "{{ _.baseUrl }}/api/clientes",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Mariana Alves Duarte\",\n  \"cpf\": \"444.555.666-77\",\n  \"email\": \"mariana.duarte@faculdade.edu.br\",\n  \"ativo\": true\n}"
+      },
+      "metaSortKey": 303,
+      "_type": "request"
+    },
+    {
+      "_id": "req_24_clientes_cpf_409",
+      "parentId": "fld_2_clientes",
+      "name": "2.4 Cadastrar Cliente CPF Duplicado (409 Conflict)",
+      "method": "POST",
+      "url": "{{ _.baseUrl }}/api/clientes",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Cadastro Duplicado\",\n  \"cpf\": \"111.222.333-44\",\n  \"email\": \"duplicado@faculdade.edu.br\",\n  \"ativo\": true\n}"
+      },
+      "metaSortKey": 304,
+      "_type": "request"
+    },
+    {
+      "_id": "req_25_clientes_atualizar",
+      "parentId": "fld_2_clientes",
+      "name": "2.5 Atualizar Cliente 4 (200 OK)",
+      "method": "PUT",
+      "url": "{{ _.baseUrl }}/api/clientes/4",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Mariana Alves Duarte\",\n  \"cpf\": \"444.555.666-77\",\n  \"email\": \"mariana.atualizada@faculdade.edu.br\",\n  \"ativo\": true\n}"
+      },
+      "metaSortKey": 305,
+      "_type": "request"
+    },
+    {
+      "_id": "req_26_clientes_excluir",
+      "parentId": "fld_2_clientes",
+      "name": "2.6 Excluir Cliente 4 (204 No Content)",
+      "method": "DELETE",
+      "url": "{{ _.baseUrl }}/api/clientes/4",
+      "parameters": [],
+      "headers": [],
+      "body": {},
+      "metaSortKey": 306,
+      "_type": "request"
+    },
+    {
+      "_id": "req_31_funcionarios_listar",
+      "parentId": "fld_3_funcionarios",
+      "name": "3.1 Listar Funcionários (200 OK)",
+      "method": "GET",
+      "url": "{{ _.baseUrl }}/api/funcionarios",
+      "parameters": [],
+      "headers": [],
+      "body": {},
+      "metaSortKey": 401,
+      "_type": "request"
+    },
+    {
+      "_id": "req_32_funcionarios_criar",
+      "parentId": "fld_3_funcionarios",
+      "name": "3.2 Cadastrar Funcionário Válido — ID 3 (201 Created)",
+      "method": "POST",
+      "url": "{{ _.baseUrl }}/api/funcionarios",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Juliana Martins\",\n  \"matricula\": \"FUNC-003\",\n  \"cargo\": \"Atendente\",\n  \"ativo\": true\n}"
+      },
+      "metaSortKey": 402,
+      "_type": "request"
+    },
+    {
+      "_id": "req_33_funcionarios_excluir",
+      "parentId": "fld_3_funcionarios",
+      "name": "3.3 Excluir Funcionário 3 (204 No Content)",
+      "method": "DELETE",
+      "url": "{{ _.baseUrl }}/api/funcionarios/3",
+      "parameters": [],
+      "headers": [],
+      "body": {},
+      "metaSortKey": 403,
+      "_type": "request"
+    },
+    {
+      "_id": "req_41_locacoes_listar",
+      "parentId": "fld_4_locacoes",
+      "name": "4.1 Listar Locações (200 OK)",
+      "method": "GET",
+      "url": "{{ _.baseUrl }}/api/locacoes",
+      "parameters": [],
+      "headers": [],
+      "body": {},
+      "metaSortKey": 501,
+      "_type": "request"
+    },
+    {
+      "_id": "req_42_locacoes_multa",
+      "parentId": "fld_4_locacoes",
+      "name": "4.2 Consultar Multa Locação 1 (200 OK)",
+      "method": "GET",
+      "url": "{{ _.baseUrl }}/api/locacoes/1/multa",
+      "parameters": [
+        {
+          "name": "valorDiario",
+          "value": "2.50"
+        }
+      ],
+      "headers": [],
+      "body": {},
+      "metaSortKey": 502,
+      "_type": "request"
+    },
+    {
+      "_id": "req_43_locacoes_atraso_409",
+      "parentId": "fld_4_locacoes",
+      "name": "4.3 Bloqueio: Cliente 1 com Atraso (409 Conflict)",
+      "method": "POST",
+      "url": "{{ _.baseUrl }}/api/locacoes",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"idLivro\": 1,\n  \"idCliente\": 1,\n  \"idFuncionario\": 1,\n  \"prazoDias\": 7\n}"
+      },
+      "metaSortKey": 503,
+      "_type": "request"
+    },
+    {
+      "_id": "req_44_locacoes_func_inativo_400",
+      "parentId": "fld_4_locacoes",
+      "name": "4.4 Bloqueio: Funcionário 2 Inativo (400 Bad Request)",
+      "method": "POST",
+      "url": "{{ _.baseUrl }}/api/locacoes",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"idLivro\": 1,\n  \"idCliente\": 2,\n  \"idFuncionario\": 2,\n  \"prazoDias\": 7\n}"
+      },
+      "metaSortKey": 504,
+      "_type": "request"
+    },
+    {
+      "_id": "req_45_locacoes_indisponivel_409",
+      "parentId": "fld_4_locacoes",
+      "name": "4.5 Bloqueio: Livro 2 Indisponível (409 Conflict)",
+      "method": "POST",
+      "url": "{{ _.baseUrl }}/api/locacoes",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"idLivro\": 2,\n  \"idCliente\": 2,\n  \"idFuncionario\": 1,\n  \"prazoDias\": 7\n}"
+      },
+      "metaSortKey": 505,
+      "_type": "request"
+    },
+    {
+      "_id": "req_46_locacoes_valida_201",
+      "parentId": "fld_4_locacoes",
+      "name": "4.6 Locação Válida — Livro 1, Cliente 2, Func 1 (201 Created)",
+      "method": "POST",
+      "url": "{{ _.baseUrl }}/api/locacoes",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"idLivro\": 1,\n  \"idCliente\": 2,\n  \"idFuncionario\": 1,\n  \"prazoDias\": 7\n}"
+      },
+      "metaSortKey": 506,
+      "_type": "request"
+    },
+    {
+      "_id": "req_47_livro_1_indisponivel",
+      "parentId": "fld_4_locacoes",
+      "name": "4.7 Conferir Livro 1 Indisponível (200 OK)",
+      "method": "GET",
+      "url": "{{ _.baseUrl }}/api/livros/1",
+      "parameters": [],
+      "headers": [],
+      "body": {},
+      "metaSortKey": 507,
+      "_type": "request"
+    },
+    {
+      "_id": "req_48_locacoes_devolver",
+      "parentId": "fld_4_locacoes",
+      "name": "4.8 Devolver Locação 1 com Multa (200 OK)",
+      "method": "PUT",
+      "url": "{{ _.baseUrl }}/api/locacoes/1/devolucao",
+      "parameters": [
+        {
+          "name": "valorDiario",
+          "value": "2.50"
+        }
+      ],
+      "headers": [],
+      "body": {},
+      "metaSortKey": 508,
+      "_type": "request"
+    },
+    {
+      "_id": "req_49_livro_2_liberado",
+      "parentId": "fld_4_locacoes",
+      "name": "4.9 Conferir Livro 2 Liberado (200 OK)",
+      "method": "GET",
+      "url": "{{ _.baseUrl }}/api/livros/2",
+      "parameters": [],
+      "headers": [],
+      "body": {},
+      "metaSortKey": 509,
+      "_type": "request"
+    }
+  ]
+}
