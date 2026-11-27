@@ -114,6 +114,3 @@ O arquivo `Data/banco_dados.json` inicia com:
 }
 ```
 
-## Material de Apresentação
-
-Veja o arquivo `Explicacao_MVC_Biblioteca_5min.pdf` (e o código-fonte em `docs/explicacao_mvc.html`) para o diagrama de fluxo entre Model, View e Controller, explicação linha a linha e roteiro cronometrado para apresentação de até 5 minutos.
